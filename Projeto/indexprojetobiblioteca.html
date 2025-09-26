@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Terra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5A2B;
+            --secondary: #D2B48C;
+            --accent: #A0522D;
+            --light: #F5DEB3;
+            --dark: #5C4033;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .nav-link:hover {
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .login-form {
+            background: rgba(210, 180, 140, 0.9);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Barra de Navegação -->
+    <nav class="bg-[var(--primary)] text-[var(--light)] shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl"></i>
+                <h1 class="text-2xl font-bold">Biblioteca Terra</h1>
+            </div>
+            
+            <!-- Barra de Pesquisa -->
+            <div class="relative w-1/3">
+                <input type="text" placeholder="Pesquisar livros..." 
+                       class="w-full py-2 px-4 rounded-full bg-[var(--secondary)] text-[var(--dark)] placeholder-[var(--dark)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                <button class="absolute right-3 top-2 text-[var(--dark)]">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <!-- Links de Navegação -->
+            <div class="flex items-center space-x-6">
+                <a href="#" class="nav-link hover:text-[var(--light)] transition">Início</a>
+                <a href="#" class="nav-link hover:text-[var(--light)] transition">Categorias</a>
+                <a href="#" class="nav-link hover:text-[var(--light)] transition">Empréstimos</a>
+                
+                <!-- Botão de Login -->
+                <button onclick="toggleLoginModal()" class="bg-[var(--accent)] hover:bg-[var(--dark)] text-[var(--light)] py-2 px-4 rounded-full transition flex items-center space-x-2">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="login-form p-8 rounded-lg shadow-xl w-96 relative">
+            <button onclick="toggleLoginModal()" class="absolute top-4 right-4 text-[var(--dark)] hover:text-[var(--accent)]">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="text-2xl font-bold mb-6 text-center text-[var(--dark)]">Acesse sua conta</h2>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                </div>
+                
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Senha</label>
+                    <input type="password" class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                </div>
+                
+                <button type="submit" class="w-full bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-2 px-4 rounded transition">Entrar</button>
+                
+                <div class="text-center">
+                    <p class="text-[var(--dark)]">Não tem uma conta? <a href="#" class="text-[var(--primary)] font-semibold hover:underline" onclick="switchToRegister()">Cadastre-se</a></p>
+                </div>
+            </form>
+            
+            <!-- Formulário de Cadastro (oculto inicialmente) -->
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Nome Completo</label>
+                    <input type="text" class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                </div>
+                
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                </div>
+                
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Senha</label>
+                    <input type="password" class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                </div>
+                
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Confirmar Senha</label>
+                    <input type="password" class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                </div>
+                
+                <button type="submit" class="w-full bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-2 px-4 rounded transition">Cadastrar</button>
+                
+                <div class="text-center">
+                    <p class="text-[var(--dark)]">Já tem uma conta? <a href="#" class="text-[var(--primary)] font-semibold hover:underline" onclick="switchToLogin()">Faça login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Filtros -->
+        <div class="bg-[var(--secondary)] p-4 rounded-lg mb-8 shadow-md">
+            <h2 class="text-xl font-semibold mb-4 text-[var(--dark)]">Filtrar Livros</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Categoria</label>
+                    <select class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                        <option>Todas</option>
+                        <option>Ficção</option>
+                        <option>Não-Ficção</option>
+                        <option>Biografia</option>
+                        <option>História</option>
+                        <option>Ciência</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Editora</label>
+                    <select class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                        <option>Todas</option>
+                        <option>Companhia das Letras</option>
+                        <option>Editora 34</option>
+                        <option>Record</option>
+                        <option>Martins Fontes</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-[var(--dark)] mb-2">Ordenar por</label>
+                    <select class="w-full px-4 py-2 rounded bg-[var(--light)] border border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+                        <option>Mais Recentes</option>
+                        <option>Mais Antigos</option>
+                        <option>Título (A-Z)</option>
+                        <option>Título (Z-A)</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-end">
+                    <button class="w-full bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-2 px-4 rounded transition">
+                        Aplicar Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Listagem de Livros -->
+        <h2 class="text-2xl font-bold mb-6 text-[var(--dark)] border-b-2 border-[var(--primary)] pb-2">Livros Disponíveis</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Livro 1 -->
+           <img src="multimidia/ChatGPT Image 24_09_2025, 11_50_30.png" alt="O Nome do Vento">
+                <div class="h-48 bg-[var(--primary)] flex items-center justify-center">
+                  
+                    <i class="fas fa-book text-8xl text-[var(--light)] opacity-70"></i>
+                
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1 text-[var(--dark)]">O Nome do Vento</h3>
+                    <p class="text-sm text-[var(--accent)] mb-2">Patrick Rothfuss</p>
+                    <div class="flex justify-between text-xs text-[var(--dark)] mb-3">
+                        <span>Ficção</span>
+                        <span>Editora Arqueiro</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        
+                        <span class="text-sm text-[var(--dark)]">Publicação: 2007</span>
+                        <button class="bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-1 px-3 rounded-full text-xs transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+            
+            </div>
+            
+            <!-- Livro 2 -->
+            <div class="book-card bg-[var(--secondary)] rounded-lg overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 bg-[var(--primary)] flex items-center justify-center">
+                    <i class="fas fa-book text-8xl text-[var(--light)] opacity-70"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1 text-[var(--dark)]">Sapiens</h3>
+                    <p class="text-sm text-[var(--accent)] mb-2">Yuval Noah Harari</p>
+                    <div class="flex justify-between text-xs text-[var(--dark)] mb-3">
+                        <span>Não-Ficção</span>
+                        <span>L&PM</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-[var(--dark)]">Publicação: 2011</span>
+                        <button class="bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-1 px-3 rounded-full text-xs transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Livro 3 -->
+            <div class="book-card bg-[var(--secondary)] rounded-lg overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 bg-[var(--primary)] flex items-center justify-center">
+                    <i class="fas fa-book text-8xl text-[var(--light)] opacity-70"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1 text-[var(--dark)]">1984</h3>
+                    <p class="text-sm text-[var(--accent)] mb-2">George Orwell</p>
+                    <div class="flex justify-between text-xs text-[var(--dark)] mb-3">
+                        <span>Ficção</span>
+                        <span>Companhia das Letras</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-[var(--dark)]">Publicação: 1949</span>
+                        <button class="bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-1 px-3 rounded-full text-xs transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Livro 4 -->
+            <div class="book-card bg-[var(--secondary)] rounded-lg overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 bg-[var(--primary)] flex items-center justify-center">
+                    <i class="fas fa-book text-8xl text-[var(--light)] opacity-70"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1 text-[var(--dark)]">Cosmos</h3>
+                    <p class="text-sm text-[var(--accent)] mb-2">Carl Sagan</p>
+                    <div class="flex justify-between text-xs text-[var(--dark)] mb-3">
+                        <span>Ciência</span>
+                        <span>Editora 34</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-[var(--dark)]">Publicação: 1980</span>
+                        <button class="bg-[var(--accent)] hover:bg-[var(--primary)] text-[var(--light)] py-1 px-3 rounded-full text-xs transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paginação -->
+        <div class="mt-8 flex justify-center">
+            <nav class="inline-flex rounded-md shadow">
+                <a href="#" class="px-3 py-2 rounded-l-md bg-[var(--primary)] text-[var(--light)] hover:bg-[var(--accent)] transition">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+                <a href="#" class="px-3 py-2 bg-[var(--primary)] text-[var(--light)] hover:bg-[var(--accent)] transition">1</a>
+                <a href="#" class="px-3 py-2 bg-[var(--primary)] text-[var(--light)] hover:bg-[var(--accent)] transition">2</a>
+                <a href="#" class="px-3 py-2 bg-[var(--primary)] text-[var(--light)] hover:bg-[var(--accent)] transition">3</a>
+                <a href="#" class="px-3 py-2 rounded-r-md bg-[var(--primary)] text-[var(--light)] hover:bg-[var(--accent)] transition">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </nav>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-[var(--dark)] text-[var(--light)] py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Biblioteca Terra</h3>
+                    <p class="text-[var(--secondary)]">Sistema de gerenciamento de acervo bibliográfico com foco em usabilidade e acessibilidade.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Links Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-[var(--secondary)] hover:text-[var(--light)] transition">Catálogo Completo</a></li>
+                        <li><a href="#" class="text-[var(--secondary)] hover:text-[var(--light)] transition">Políticas de Empréstimo</a></li>
+                        <li><a href="#" class="text-[var(--secondary)] hover:text-[var(--light)] transition">Sobre Nós</a></li>
+                        <li><a href="#" class="text-[var(--secondary)] hover:text-[var(--light)] transition">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contato</h3>
+                    <ul class="space-y-2 text-[var(--secondary)]">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Rua das Bibliotecas, 123 - Centro</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone"></i>
+                            <span>(11) 1234-5678</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope"></i>
+                            <span>contato@bibliotecaterra.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-[var(--primary)] mt-8 pt-6 text-center text-[var(--secondary)]">
+                <p>&copy; 2023 Biblioteca Terra. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funções para o modal de login
+        function toggleLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function switchToRegister() {
+            document.querySelector('#loginModal form').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+        
+        function switchToLogin() {
+            document.querySelector('#loginModal form').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+        }
+        
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                modal.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
